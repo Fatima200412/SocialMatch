@@ -66,7 +66,7 @@ psql -U postgres
 Crear un usuario para la aplicación:
 
 ```sql
-CREATE USER socialmatch_user WITH PASSWORD 'TU_CONTRASEÑA';
+CREATE USER socialmatch_user WITH PASSWORD 'Mazatlan11';
 ```
 
 Crear la base de datos:
