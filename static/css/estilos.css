@@ -1,0 +1,17 @@
+:root {
+  --sm-color: #17697a;
+  --sm-color-oscuro: #124f5b;
+}
+
+.bg-sm { background-color: var(--sm-color); }
+
+.btn-sm-primary {
+  background-color: var(--sm-color);
+  border-color: var(--sm-color);
+  color: #fff;
+}
+.btn-sm-primary:hover {
+  background-color: var(--sm-color-oscuro);
+  border-color: var(--sm-color-oscuro);
+  color: #fff;
+}
