@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Inicio · SocialMatch{% endblock %}
+
+{% block contenido %}
+<section class="text-center py-5">
+  <h1 class="display-5 fw-bold">Encuentra tu lugar de servicio social</h1>
+  <p class="lead text-muted">Consulta vacantes, postúlate y da seguimiento a tu asignación.</p>
+  <a href="{% url 'vacantes' %}" class="btn btn-sm-primary btn-lg">Ver vacantes</a>
+</section>
+
+<section class="row g-3">
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm"><div class="card-body">
+      <h5 class="card-title">Estudiantes</h5>
+      <p class="card-text">Registra tu perfil y postúlate a las vacantes disponibles.</p>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm"><div class="card-body">
+      <h5 class="card-title">Dependencias</h5>
+      <p class="card-text">Publica vacantes y revisa a los candidatos.</p>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm"><div class="card-body">
+      <h5 class="card-title">Seguimiento</h5>
+      <p class="card-text">Consulta asignaciones y jornadas de servicio.</p>
+    </div></div>
+  </div>
+</section>
+{% endblock %}
