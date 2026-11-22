@@ -1,5 +1,6 @@
 # SocialMatch
 
+
 SocialMatch es una plataforma web para la gestión del servicio social universitario. El sistema permite administrar estudiantes, dependencias, vacantes, postulaciones, asignaciones, jornadas y otros procesos relacionados con el servicio social.
 
 ## Tecnologías
@@ -174,3 +175,14 @@ main
 ```
 
 No se debe trabajar directamente sobre `main`.
+=======
+Plataforma web para la gestión de servicio social universitario.
+
+## Base de Datos 
+El script de creación para MySQL se encuentra en base_datos_sm.sql.
+
+## Instrucciones de instalación local: 
+1. Importar la base de datos en MySQL:
+   'source base_datos_sm.sql'
+2. Configurar las credenciales de la aplicación 
+
