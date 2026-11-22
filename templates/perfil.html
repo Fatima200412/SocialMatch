@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Mi perfil · SocialMatch{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4 p-md-5">
+        <h2 class="mb-1">Mi perfil</h2>
+        <p class="text-muted mb-4">{{ user.nombre }} · {{ user.email }}</p>
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+          {% endif %}
+
+          <div class="mb-4">
+            <label for="{{ form.carrera.id_for_label }}" class="form-label fw-semibold">{{ form.carrera.label }}</label>
+            {{ form.carrera }}
+            {% for error in form.carrera.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-4">
+            <p class="fw-semibold mb-1">{{ form.habilidades.label }}</p>
+            <p class="text-muted small mb-2">
+              Marca todo lo que sepas hacer. Con esto calculamos tu porcentaje de compatibilidad con cada vacante.
+            </p>
+            <div class="d-flex flex-wrap" role="group" aria-label="Habilidades">
+              {% for op in form.habilidades %}
+                <input type="checkbox" class="btn-check" autocomplete="off"
+                       name="{{ op.data.name }}" value="{{ op.data.value }}" id="{{ op.id_for_label }}"
+                       {% if op.data.selected %}checked{% endif %}>
+                <label class="btn-pill" for="{{ op.id_for_label }}">{{ op.choice_label }}</label>
+              {% empty %}
+                <p class="text-muted">Aún no hay habilidades en el catálogo.</p>
+              {% endfor %}
+            </div>
+            {% for error in form.habilidades.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-sm-primary btn-lg px-4">Guardar perfil</button>
+            <a href="{% url 'vacantes' %}" class="btn btn-outline-secondary btn-lg">Ver vacantes</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

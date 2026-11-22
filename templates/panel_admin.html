@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Panel de administración · SocialMatch{% endblock %}
+
+{% block contenido %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+  <div>
+    <h2 class="mb-1">Postulaciones pendientes</h2>
+    <p class="text-muted mb-0">
+      {% if pendientes %}{{ pendientes|length }} por revisar.{% else %}Todo al día.{% endif %}
+    </p>
+  </div>
+  {% if user.is_staff %}
+    <a href="/admin/" class="btn btn-outline-sm btn-sm">
+      <i class="bi bi-gear me-1"></i> Gestionar vacantes y catálogos
+    </a>
+  {% endif %}
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 tabla-postulaciones">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Estudiante</th>
+          <th scope="col">Vacante</th>
+          <th scope="col" style="min-width: 150px;">Compatibilidad</th>
+          <th scope="col" class="text-center">Cupos libres</th>
+          <th scope="col">Fecha</th>
+          <th scope="col" class="text-end">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in pendientes %}
+          <tr>
+            <td>
+              <div class="fw-semibold">{{ p.estudiante.usuario.nombre }}</div>
+              <div class="small text-muted">{{ p.estudiante.usuario.email }}</div>
+              {% if p.estudiante.carrera %}<div class="small text-muted">{{ p.estudiante.carrera }}</div>{% endif %}
+            </td>
+            <td>
+              <div>{{ p.vacante.titulo }}</div>
+              <div class="small text-muted">{{ p.vacante.dependencia }}</div>
+            </td>
+            <td>
+              <div class="fw-semibold small mb-1">{{ p.porcentaje_match }} %</div>
+              <div class="progress" style="height: 6px;" role="progressbar" aria-label="Compatibilidad"
+                   aria-valuenow="{{ p.porcentaje_match }}" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar {{ p.color }}" style="width: {{ p.porcentaje_match }}%;"></div>
+              </div>
+            </td>
+            <td class="text-center">{{ p.libres }} de {{ p.vacante.cupos }}</td>
+            <td class="small text-nowrap">{{ p.fecha|date:"d/m/Y" }}</td>
+            <td class="text-end text-nowrap">
+              <form method="post" action="{% url 'aceptar_postulacion' p.id %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success btn-sm" {% if p.libres == 0 %}disabled title="La vacante no tiene cupos"{% endif %}>
+                  <i class="bi bi-check-lg" aria-hidden="true"></i> Aceptar
+                </button>
+              </form>
+              <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modalRechazo"
+                      data-action="{% url 'rechazar_postulacion' p.id %}" data-estudiante="{{ p.estudiante.usuario.nombre }}">
+                <i class="bi bi-x-lg" aria-hidden="true"></i> Rechazar
+              </button>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-5">
+              <i class="bi bi-check2-circle fs-1 d-block" aria-hidden="true"></i>
+              No hay postulaciones pendientes.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade" id="modalRechazo" tabindex="-1" aria-labelledby="tituloRechazo" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form method="post" class="modal-content">
+      {% csrf_token %}
+      <div class="modal-header">
+        <h5 class="modal-title" id="tituloRechazo">Rechazar postulación</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Vas a rechazar a <strong data-nombre></strong>. El estudiante verá el motivo.</p>
+        <label for="motivo" class="form-label fw-semibold">Motivo del rechazo</label>
+        <textarea id="motivo" name="nota" class="form-control" rows="3" maxlength="255" required
+                  placeholder="Ej.: El perfil no coincide con las actividades de la vacante."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-danger">Rechazar</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const modalRechazo = document.getElementById('modalRechazo');
+  modalRechazo.addEventListener('show.bs.modal', (e) => {
+    const boton = e.relatedTarget;
+    modalRechazo.querySelector('form').action = boton.dataset.action;
+    modalRechazo.querySelector('[data-nombre]').textContent = boton.dataset.estudiante;
+    modalRechazo.querySelector('textarea').value = '';
+  });
+</script>
+{% endblock %}

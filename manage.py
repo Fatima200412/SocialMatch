@@ -6,7 +6,11 @@ import sys
 
 def main():
     """Run administrative tasks."""
+feature/login-institucional-v2
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'socialmatch.settings')
+=======
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'core.settings')
+ main
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
