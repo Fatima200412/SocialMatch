@@ -1,8 +1,10 @@
 :root {
   --sm-color: #17697a;
   --sm-color-oscuro: #124f5b;
+  --sm-claro: #e6f2f4;
 }
 
+/* ---- Barra y botones ---- */
 .bg-sm { background-color: var(--sm-color); }
 
 .btn-sm-primary {
@@ -10,8 +12,97 @@
   border-color: var(--sm-color);
   color: #fff;
 }
-.btn-sm-primary:hover {
+.btn-sm-primary:hover,
+.btn-sm-primary:focus-visible {
   background-color: var(--sm-color-oscuro);
   border-color: var(--sm-color-oscuro);
   color: #fff;
 }
+
+.btn-outline-sm {
+  border-color: var(--sm-color);
+  color: var(--sm-color);
+  background: transparent;
+}
+.btn-outline-sm:hover,
+.btn-outline-sm:focus-visible {
+  background-color: var(--sm-color);
+  color: #fff;
+}
+
+/* ---- Página de inicio ---- */
+.hero {
+  background: linear-gradient(135deg, var(--sm-color) 0%, #0f4856 100%);
+  color: #fff;
+  border-radius: 1.5rem;
+  padding: 4.5rem 1.5rem;
+}
+.hero .lead { max-width: 42rem; margin-left: auto; margin-right: auto; opacity: .95; }
+.btn-hero {
+  background: #fff;
+  color: var(--sm-color-oscuro);
+  font-weight: 600;
+  font-size: 1.2rem;
+  padding: .9rem 2.4rem;
+  border-radius: 999px;
+  border: 0;
+  box-shadow: 0 .5rem 1.2rem rgba(0, 0, 0, .25);
+}
+.btn-hero:hover, .btn-hero:focus-visible { background: var(--sm-claro); color: var(--sm-color-oscuro); }
+
+.paso-icono {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--sm-claro);
+  color: var(--sm-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  margin: 0 auto 1rem;
+}
+.paso-numero {
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--sm-color);
+}
+
+/* ---- Tarjetas de vacantes ---- */
+.card-vacante { transition: transform .15s ease, box-shadow .15s ease; }
+.card-vacante:hover { transform: translateY(-3px); box-shadow: 0 .6rem 1.2rem rgba(0, 0, 0, .12) !important; }
+
+.badge-habilidad-si {
+  background: var(--sm-color);
+  color: #fff;
+  font-weight: 500;
+}
+.badge-habilidad-no {
+  background: #f1f3f5;
+  color: #495057;
+  border: 1px solid #dee2e6;
+  font-weight: 500;
+}
+
+/* ---- Habilidades como "pills" (casillas de verificación) ---- */
+.btn-pill {
+  border: 1px solid #adb5bd;
+  border-radius: 999px;
+  color: #343a40;
+  background: #fff;
+  padding: .45rem 1.1rem;
+  margin: .25rem;
+  cursor: pointer;
+}
+.btn-pill:hover { border-color: var(--sm-color); color: var(--sm-color); }
+.btn-check:checked + .btn-pill {
+  background: var(--sm-color);
+  border-color: var(--sm-color);
+  color: #fff;
+}
+.btn-check:focus-visible + .btn-pill { outline: 3px solid rgba(23, 105, 122, .4); outline-offset: 2px; }
+
+/* ---- Panel de administrador ---- */
+.tabla-postulaciones th { white-space: nowrap; font-weight: 600; }

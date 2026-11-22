@@ -3,30 +3,55 @@
 {% block titulo %}Inicio · SocialMatch{% endblock %}
 
 {% block contenido %}
-<section class="text-center py-5">
-  <h1 class="display-5 fw-bold">Encuentra tu lugar de servicio social</h1>
-  <p class="lead text-muted">Consulta vacantes, postúlate y da seguimiento a tu asignación.</p>
-  <a href="{% url 'vacantes' %}" class="btn btn-sm-primary btn-lg">Ver vacantes</a>
+<section class="hero text-center mb-5">
+  <h1 class="display-3 fw-bold mb-3">SocialMatch</h1>
+  <p class="lead mb-4">
+    Encuentra dónde hacer tu servicio social. Cuéntanos qué sabes hacer, mira qué tan compatible
+    eres con cada vacante y postúlate a la que mejor se ajuste a ti.
+  </p>
+  {% if user.is_authenticated %}
+    <a href="{% url 'mi_panel' %}" class="btn btn-hero btn-lg">Ir a vacantes</a>
+  {% else %}
+    <a href="{% url 'login' %}" class="btn btn-hero btn-lg">
+      <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar sesión institucional
+    </a>
+    <p class="small mt-3 mb-0 opacity-75">Usa el correo y la contraseña que te dio tu universidad.</p>
+  {% endif %}
 </section>
 
-<section class="row g-3">
-  <div class="col-md-4">
-    <div class="card h-100 shadow-sm"><div class="card-body">
-      <h5 class="card-title">Estudiantes</h5>
-      <p class="card-text">Registra tu perfil y postúlate a las vacantes disponibles.</p>
-    </div></div>
-  </div>
-  <div class="col-md-4">
-    <div class="card h-100 shadow-sm"><div class="card-body">
-      <h5 class="card-title">Dependencias</h5>
-      <p class="card-text">Publica vacantes y revisa a los candidatos.</p>
-    </div></div>
-  </div>
-  <div class="col-md-4">
-    <div class="card h-100 shadow-sm"><div class="card-body">
-      <h5 class="card-title">Seguimiento</h5>
-      <p class="card-text">Consulta asignaciones y jornadas de servicio.</p>
-    </div></div>
+<section aria-labelledby="como-funciona">
+  <h2 id="como-funciona" class="text-center mb-4">¿Cómo funciona?</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm text-center p-3">
+        <div class="card-body">
+          <div class="paso-icono"><i class="bi bi-envelope-at" aria-hidden="true"></i></div>
+          <p class="paso-numero mb-1">Paso 1</p>
+          <h3 class="h5">Entra con tu correo</h3>
+          <p class="text-muted mb-0">Inicia sesión con tu correo institucional y la contraseña que te asignó la universidad.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm text-center p-3">
+        <div class="card-body">
+          <div class="paso-icono"><i class="bi bi-ui-checks" aria-hidden="true"></i></div>
+          <p class="paso-numero mb-1">Paso 2</p>
+          <h3 class="h5">Elige tus habilidades</h3>
+          <p class="text-muted mb-0">Marca en tu perfil lo que sabes hacer.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm text-center p-3">
+        <div class="card-body">
+          <div class="paso-icono"><i class="bi bi-send" aria-hidden="true"></i></div>
+          <p class="paso-numero mb-1">Paso 3</p>
+          <h3 class="h5">Postúlate</h3>
+          <p class="text-muted mb-0">Revisa tu porcentaje de compatibilidad en cada vacante y postúlate a una.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 {% endblock %}

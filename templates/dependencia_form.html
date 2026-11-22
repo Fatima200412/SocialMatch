@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{% if dependencia %}Editar dependencia{% else %}Nueva dependencia{% endif %} · SocialMatch{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4 p-md-5">
+        <h2 class="mb-4">{% if dependencia %}Editar dependencia{% else %}Nueva dependencia{% endif %}</h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+
+          {% include '_campo.html' with campo=form.nombre %}
+          {% include '_campo.html' with campo=form.descripcion %}
+          {% include '_campo.html' with campo=form.contacto_nombre %}
+          <div class="row">
+            <div class="col-sm-7">{% include '_campo.html' with campo=form.contacto_email %}</div>
+            <div class="col-sm-5">{% include '_campo.html' with campo=form.contacto_telefono %}</div>
+          </div>
+
+          <div class="form-check form-switch mb-4">
+            <input class="form-check-input" type="checkbox" role="switch" name="activa" id="{{ form.activa.id_for_label }}"
+                   {% if form.activa.value %}checked{% endif %}>
+            <label class="form-check-label" for="{{ form.activa.id_for_label }}">{{ form.activa.label }}</label>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-sm-primary btn-lg px-4">Guardar dependencia</button>
+            <a href="{% url 'admin_dependencias' %}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
