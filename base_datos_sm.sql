@@ -69,6 +69,7 @@ CREATE TABLE IF NOT EXISTS postulaciones (
     fecha_postulacion DATETIME DEFAULT CURRENT_TIMESTAMP,
     estado ENUM('ENVIADA', 'ACEPTADA', 'RECHAZADA') DEFAULT 'ENVIADA',
     observaciones TEXT,
+    es_activa TINYINT GENERATED ALWAYS AS (IF(estado = 'ENVIADA', 1, NULL)) VIRTUAL,
     FOREIGN KEY (estudiante_id) REFERENCES perfiles_estudiante(id) ON DELETE CASCADE,
     FOREIGN KEY (vacante_id) REFERENCES vacantes(id) ON DELETE CASCADE, 
     -- Restricción a nivel de base de datos para impedir más de 1 postulación 'ENVIADA' activa por estudiante
