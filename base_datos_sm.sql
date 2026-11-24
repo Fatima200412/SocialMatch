@@ -1,4 +1,3 @@
-
 -- ============================================================
 -- SCRIPT DE CREACIÓN DE BASE DE DATOS MYSQL - SOCIALMATCH MVP
 -- ============================================================
@@ -76,7 +75,6 @@ CREATE TABLE IF NOT EXISTS postulaciones (
     UNIQUE KEY idx_unica_postulacion_activa (estudiante_id, es_activa)
 ) ENGINE=InnoDB;
 
-
 -- 6. Tabla de Reportes de Comisión (Gestión Documental de Jornadas)
 CREATE TABLE IF NOT EXISTS reportes_comision (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -101,12 +99,8 @@ CREATE TABLE IF NOT EXISTS resenas (
 
 
 
-
-
--- USE socialmatch_db;
+/* USE socialmatch_db;
 -- SELECT * FROM usuarios;
 -- DROP DATABASE IF EXISTS socialmatch_db;
 -- CREATE DATABASE socialmatch_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-
-
+*/
