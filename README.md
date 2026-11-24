@@ -17,7 +17,7 @@ SocialMatch es una plataforma web para la gestión del servicio social universit
 Antes de ejecutar el proyecto es necesario contar con:
 
 - Python 3.13 o compatible con el proyecto.
-- PostgreSQL.
+- MySQL.
 - Git.
 - Visual Studio Code u otro editor compatible.
 
