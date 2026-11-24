@@ -1,9 +1,17 @@
-
 -- ============================================================
--- SCRIPT DE CREACIÓN DE BASE DE DATOS MYSQL - SOCIALMATCH MVP
+-- CREACIÓN DE BASE DE DATOS MYSQL - SOCIALMATCH 
+-- Nota: Las tablas reales las genera Django con:
+-- python manage.py migrate
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS socialmatch_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+
+/*
+  --ESQUEMA INICIAL NO EJECUTAR (solo referencia - Django Carga los atributos actuales)
+  CREATE DATABASE IF NOT EXISTS socialmatch_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
@@ -99,11 +107,7 @@ CREATE TABLE IF NOT EXISTS resenas (
     FOREIGN KEY (dependencia_id) REFERENCES dependencias(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
-
-
-
-
 USE socialmatch_db;
 SELECT * FROM usuarios;
-
+*/
 
