@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(150) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
-    rol ENUM('ESTUDIANTE', 'ENCARGADO', 'ADMINISTRADOR') NOT NULL,
+    rol ENUM('ESTUDIANTE', 'ADMINISTRADOR') NOT NULL,
     activo BOOLEAN DEFAULT TRUE,
     fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
@@ -37,12 +37,13 @@ CREATE TABLE IF NOT EXISTS perfiles_estudiante (
 -- 3. Tabla de Dependencias Receptoras
 CREATE TABLE IF NOT EXISTS dependencias (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    usuario_encargado_id INT NOT NULL UNIQUE,
     nombre_dependencia VARCHAR(150) NOT NULL,
-    rfc_clave VARCHAR(30),
-    direccion TEXT,
+    responsable VARCHAR(150), 
+    contacto VARCHAR(150),
+    rfc_clave VARCHAR(150),
+    direccion TEXT, 
     telefono VARCHAR(20),
-    FOREIGN KEY (usuario_encargado_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    ACTIVA BOOLEAN DEFAULT TRUE
 ) ENGINE=InnoDB;
 
 -- 4. Tabla de Vacantes / Plazas
@@ -69,13 +70,12 @@ CREATE TABLE IF NOT EXISTS postulaciones (
     fecha_postulacion DATETIME DEFAULT CURRENT_TIMESTAMP,
     estado ENUM('ENVIADA', 'ACEPTADA', 'RECHAZADA') DEFAULT 'ENVIADA',
     observaciones TEXT,
+    es_activa TINYINT GENERATED ALWAYS AS (IF(estado = 'ENVIADA', 1, NULL)) VIRTUAL,
     FOREIGN KEY (estudiante_id) REFERENCES perfiles_estudiante(id) ON DELETE CASCADE,
-    FOREIGN KEY (vacante_id) REFERENCES vacantes(id) ON DELETE CASCADE
+    FOREIGN KEY (vacante_id) REFERENCES vacantes(id) ON DELETE CASCADE, 
+    UNIQUE KEY idx_unica_postulacion_activa (estudiante_id, es_activa)
 ) ENGINE=InnoDB;
 
--- Restricción a nivel de base de datos para impedir más de 1 postulación 'ENVIADA' activa por estudiante
-CREATE UNIQUE INDEX idx_unica_postulacion_activa 
-ON postulaciones (estudiante_id, (IF(estado = 'ENVIADA', 1, NULL)));
 
 -- 6. Tabla de Reportes de Comisión (Gestión Documental de Jornadas)
 CREATE TABLE IF NOT EXISTS reportes_comision (
@@ -85,7 +85,7 @@ CREATE TABLE IF NOT EXISTS reportes_comision (
     horas_declaradas INT NOT NULL,
     fecha_subida DATETIME DEFAULT CURRENT_TIMESTAMP,
     estado ENUM('PENDIENTE', 'APROBADO', 'RECHAZADO') DEFAULT 'PENDIENTE',
-    observaciones_encargado TEXT,
+    observaciones_admin TEXT,
     FOREIGN KEY (postulacion_id) REFERENCES postulaciones(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
@@ -103,7 +103,10 @@ CREATE TABLE IF NOT EXISTS resenas (
 
 
 
-USE socialmatch_db;
-SELECT * FROM usuarios;
+-- USE socialmatch_db;
+-- SELECT * FROM usuarios;
+-- DROP DATABASE IF EXISTS socialmatch_db;
+-- CREATE DATABASE socialmatch_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
 
 

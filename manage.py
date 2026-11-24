@@ -6,6 +6,7 @@ import sys
 
 def main():
     """Run administrative tasks."""
+    #Estandarizamos core.settings como la única ruta de configuración
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'core.settings')
     try:
         from django.core.management import execute_from_command_line

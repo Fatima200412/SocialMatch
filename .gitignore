@@ -222,5 +222,4 @@ __marimo__/
 venv/
 *.pyc 
 __pycache__/
-db.sqlite3
 .env
