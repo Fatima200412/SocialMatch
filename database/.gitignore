@@ -1,0 +1,13 @@
+#Entornos virtuales de Python
+venv/ 
+.venv/
+__pycache__/
+*.pyc 
+
+# Archivos de configuración local y secretos 
+.env 
+
+# Archivos del sistema y editores 
+.DS_Store
+.vscode/
+.idea/

@@ -219,7 +219,14 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+
+# SocialMatch - Archivos de credenciales temporales
+credenciales_*.csv
+*.csv
+=======
 venv/
 *.pyc 
 __pycache__/
+db.sqlite3
 .env
+

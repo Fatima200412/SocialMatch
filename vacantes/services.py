@@ -1,3 +1,0 @@
-"""
-SERVICIO DE SMART MATCHING  
-"""

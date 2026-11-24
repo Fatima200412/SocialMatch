@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Historial · SocialMatch{% endblock %}
+
+{% block contenido %}
+<div class="mb-3">
+  <h2 class="mb-1">Historial de postulaciones</h2>
+  <p class="text-muted mb-0">Postulaciones ya resueltas, con los motivos de rechazo y los comentarios de los estudiantes.</p>
+</div>
+
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if not filtro %}active{% endif %}" href="{% url 'historial' %}">Todas</a></li>
+  <li class="nav-item"><a class="nav-link {% if filtro == 'aceptada' %}active{% endif %}" href="?estado=aceptada">Aceptadas</a></li>
+  <li class="nav-item"><a class="nav-link {% if filtro == 'rechazada' %}active{% endif %}" href="?estado=rechazada">Rechazadas</a></li>
+  <li class="nav-item"><a class="nav-link {% if filtro == 'cancelada' %}active{% endif %}" href="?estado=cancelada">Canceladas</a></li>
+</ul>
+
+<div class="card border-0 shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 tabla-postulaciones">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Estudiante</th>
+          <th scope="col">Vacante</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Motivo / comentario del estudiante</th>
+          <th scope="col">Resuelta</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in filas %}
+          <tr>
+            <td>
+              <div class="fw-semibold">{{ p.estudiante.usuario.nombre }}</div>
+              <div class="small text-muted">{{ p.estudiante.usuario.email }}</div>
+            </td>
+            <td>
+              <div>{{ p.vacante.titulo }}</div>
+              <div class="small text-muted">{{ p.vacante.dependencia }} · {{ p.porcentaje_match }} %</div>
+            </td>
+            <td><span class="badge text-bg-{% if p.estado == 'aceptada' %}success{% elif p.estado == 'rechazada' %}danger{% else %}secondary{% endif %}">{{ p.get_estado_display }}</span></td>
+            <td style="min-width: 260px;">
+              {% if p.estado == 'rechazada' and p.nota %}<div class="small"><strong>Motivo:</strong> {{ p.nota }}</div>{% endif %}
+              {% if p.comentario %}
+                <div class="small"><strong>Comentario{% if p.calificacion %} (★ {{ p.calificacion }}/5){% endif %}:</strong> {{ p.comentario }}</div>
+              {% elif p.estado == 'aceptada' %}
+                <span class="small text-muted">Sin comentario todavía</span>
+              {% endif %}
+              {% if p.comentario %}
+                <form method="post" action="{% url 'comentario_visibilidad' p.id %}" class="mt-1">
+                  {% csrf_token %}
+                  {% if p.comentario_oculto %}<span class="badge text-bg-warning me-1">Oculto a estudiantes</span>{% endif %}
+                  <button type="submit" class="btn btn-link btn-sm p-0">{% if p.comentario_oculto %}Volver a mostrar{% else %}Ocultar a estudiantes{% endif %}</button>
+                </form>
+              {% endif %}
+            </td>
+            <td class="small text-nowrap">{{ p.fecha_resolucion|date:"d/m/Y"|default:"—" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-center text-muted py-5">No hay postulaciones en esta lista.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
