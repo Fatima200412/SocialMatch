@@ -86,7 +86,7 @@ DATABASES = {
         "ENGINE": "django.db.backends.mysql",
         "NAME": 'socialmatch_db',
         "USER": 'root',
-        "PASSWORD": 'root',
+        'PASSWORD': os.getenv('DB_PASSWORD', 'root'),
         "HOST": '127.0.0.1',
         "PORT": '3306',
         'OPTIONS': {
@@ -119,7 +119,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'es'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Mexico_City'
 
 USE_I18N = True
 
