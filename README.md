@@ -1,13 +1,13 @@
 # SocialMatch
 
-
-SocialMatch es una plataforma web para la gestión del servicio social universitario. El sistema permite administrar estudiantes, dependencias, vacantes, postulaciones, asignaciones, jornadas y otros procesos relacionados con el servicio social.
+SocialMatch es una plataforma web para la gestión del servicio social universitario. El sistema permite administrar estudiantes, dependencias, vacantes, postulaciones y asignaciones, así como consultar información relacionada con el servicio social.
 
 ## Tecnologías
 
 - Python 3.13
 - Django 5.2 LTS
-- PostgreSQL
+- MySQL 8.0
+- Scikit-learn (TF-IDF y similitud del coseno)
 - HTML5, CSS3 y JavaScript
 - Bootstrap 5
 - Git y GitHub
@@ -16,8 +16,8 @@ SocialMatch es una plataforma web para la gestión del servicio social universit
 
 Antes de ejecutar el proyecto es necesario contar con:
 
-- Python 3.13 o compatible con el proyecto.
-- MySQL.
+- Python 3.13.
+- MySQL Server 8.0 instalado y en ejecución.
 - Git.
 - Visual Studio Code u otro editor compatible.
 
@@ -26,15 +26,15 @@ Antes de ejecutar el proyecto es necesario contar con:
 ### 1. Clonar el repositorio
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/Fatima200412/SocialMatch.git
 cd SocialMatch
 ```
 
-### 2. Cambiar a la rama de desarrollo
+### 2. Seleccionar la versión estable
 
 ```bash
-git switch develop
-git pull origin develop
+git switch main
+git pull origin main
 ```
 
 ### 3. Crear el entorno virtual
@@ -46,143 +46,146 @@ python -m venv venv
 En Windows PowerShell:
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 .\venv\Scripts\Activate.ps1
+```
+
+En Linux o macOS:
+
+```bash
+source venv/bin/activate
 ```
 
 ### 4. Instalar las dependencias
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-## Configuración de PostgreSQL
+El archivo requirements.txt incluye las dependencias necesarias para ejecutar Django, establecer la conexión con MySQL y utilizar el algoritmo de compatibilidad basado en scikit-learn.
 
-Ingresar a PostgreSQL con un usuario administrador:
+Comprobar la instalación:
 
 ```bash
-psql -U postgres
+python -m pip check
 ```
 
-Crear un usuario para la aplicación:
+## Configuración de MySQL
 
-```sql
-CREATE USER socialmatch_user WITH PASSWORD 'TU_CONTRASEÑA';
+Ingresar a MySQL con un usuario administrador:
+
+```bash
+mysql -u root -p
 ```
 
 Crear la base de datos:
 
 ```sql
-CREATE DATABASE socialmatch OWNER socialmatch_user;
+CREATE DATABASE IF NOT EXISTS socialmatch_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
 ```
 
-Salir de PostgreSQL:
+Salir de MySQL:
 
-```text
-\q
+```sql
+exit;
 ```
 
-Cada desarrollador puede utilizar una contraseña local diferente para `socialmatch_user`.
+El repositorio también incluye el archivo base_datos_sm.sql, que contiene la instrucción de creación de la base de datos.
+
+El esquema inicial incluido como comentario en dicho archivo se conserva únicamente como referencia. Las tablas utilizadas actualmente por el sistema se generan mediante las migraciones de Django.
 
 ## Variables de entorno
 
-El proyecto utiliza un archivo `.env` para almacenar información local y sensible.
+El proyecto utiliza un archivo .env para almacenar la contraseña local de MySQL.
 
-Crear un archivo `.env` en la raíz del proyecto tomando como referencia `.env.example`:
+Crear el archivo .env en la raíz del proyecto tomando como referencia .env.example.
 
-```text
-DEBUG=True
+En Windows PowerShell:
 
-DB_NAME=socialmatch
-DB_USER=socialmatch_user
-DB_PASSWORD=TU_CONTRASEÑA
-DB_HOST=localhost
-DB_PORT=5432
+```powershell
+if (-not (Test-Path .env)) {
+    Copy-Item .env.example .env
+}
 ```
 
-El archivo `.env` no debe subirse al repositorio.
+Configurar la contraseña correspondiente al usuario local de MySQL:
+
+```text
+DB_PASSWORD=TU_CONTRASEÑA
+```
+
+La configuración actual de la conexión se encuentra definida en socialmatch/settings.py:
+
+| Parámetro | Valor |
+|---|---|
+| Motor | MySQL |
+| Base de datos | socialmatch_db |
+| Usuario | root |
+| Host | 127.0.0.1 |
+| Puerto | 3306 |
+
+Actualmente, la contraseña se obtiene mediante una variable de entorno. Los demás parámetros de conexión están definidos directamente en settings.py.
+
+El archivo .env contiene información sensible y no debe subirse al repositorio.
+
+Esta configuración está destinada al desarrollo local y no debe utilizarse directamente en producción.
 
 ## Preparar Django
 
-Ejecutar las migraciones:
+### 1. Ejecutar las migraciones
 
 ```bash
 python manage.py migrate
 ```
 
-Comprobar la configuración:
+### 2. Comprobar la configuración
 
 ```bash
 python manage.py check
 ```
 
-Iniciar el servidor:
+### 3. Iniciar el servidor
 
 ```bash
 python manage.py runserver
 ```
 
-El servidor de desarrollo de Django estará disponible en el puerto local indicado por Django en la terminal.
+El servidor de desarrollo estará disponible en:
+
+http://127.0.0.1:8000/
+
+## Algoritmo de compatibilidad
+
+SocialMatch incorpora un algoritmo híbrido para calcular la compatibilidad entre los perfiles de los estudiantes y las vacantes disponibles.
+
+El algoritmo utiliza la coincidencia de habilidades y técnicas de procesamiento de texto mediante TF-IDF y similitud del coseno, implementadas con scikit-learn.
 
 ## Flujo de trabajo con Git
 
-La rama `main` contiene las versiones estables del proyecto.
+La rama main contiene la versión integrada del proyecto.
 
-La rama `develop` se utiliza para integrar el trabajo del equipo.
+Cada actividad debe realizarse en una rama independiente, utilizando como base la rama de integración acordada por el equipo.
 
-Cada actividad debe realizarse en una rama independiente creada desde `develop`.
-
-Ejemplo:
+Ejemplo de creación de una rama a partir de main:
 
 ```bash
-git switch develop
-git pull origin develop
-git switch -c feature/nombre-actividad
+git fetch origin
+git switch -c feature/nombre-actividad origin/main
 ```
 
-Después de desarrollar y probar:
+Después de desarrollar y probar los cambios:
 
 ```bash
-git add .
+git status
+git add nombre-del-archivo
 git commit -m "descripcion del cambio"
 git push -u origin feature/nombre-actividad
 ```
 
-Posteriormente se debe crear un Pull Request hacia `develop`.
+Posteriormente se debe crear un Pull Request hacia la rama de integración acordada por el equipo.
 
-Flujo general:
+Los cambios deben revisarse y validarse antes de integrarse.
 
-```text
-develop
-   ↓
-feature/...
-   ↓
-desarrollo y pruebas
-   ↓
-commit
-   ↓
-push
-   ↓
-Pull Request
-   ↓
-revisión
-   ↓
-develop
-   ↓
-pruebas de integración
-   ↓
-main
-```
-
-No se debe trabajar directamente sobre `main`.
-=======
-Plataforma web para la gestión de servicio social universitario.
-
-## Base de Datos 
-El script de creación para MySQL se encuentra en base_datos_sm.sql.
-
-## Instrucciones de instalación local: 
-1. Importar la base de datos en MySQL:
-   'source base_datos_sm.sql'
-2. Configurar las credenciales de la aplicación 
-
+No se debe trabajar directamente sobre main.
