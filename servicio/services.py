@@ -26,9 +26,6 @@ def postular(estudiante, vacante_id):
             except Vacante.DoesNotExist:
                 raise PostulacionError("Esa vacante no está disponible.")
 
-            if vacante.finalizada:
-                raise PostulacionError("El periodo de esta vacante ya terminó; ya no recibe postulaciones.")
-
             if vacante.llena:
                 raise PostulacionError("La vacante ya no tiene cupos.")
 

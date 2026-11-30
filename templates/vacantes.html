@@ -84,11 +84,6 @@
               </button>
             {% endif %}
 
-            <p class="small text-muted mb-1">
-              <i class="bi bi-calendar-event" aria-hidden="true"></i>
-              Del {{ t.vacante.fecha_inicio|date:"d/m/Y" }} al {{ t.vacante.fecha_fin|date:"d/m/Y" }}
-              {% if t.vacante.finalizada %}<span class="badge text-bg-dark ms-1">Periodo finalizado</span>{% endif %}
-            </p>
             <p class="small text-muted mb-3">
               <i class="bi bi-person-check" aria-hidden="true"></i>
               {% if t.cupos_disponibles == 0 %}Sin cupos{% else %}{{ t.cupos_disponibles }} de {{ t.vacante.cupos }} cupos disponibles{% endif %}

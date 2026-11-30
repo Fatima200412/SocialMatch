@@ -79,11 +79,7 @@ def vacantes(request):
         .first()
     )
 
-    # Las vacantes cuyo periodo ya terminó no se ofrecen; solo se deja la que el estudiante ya tiene.
-    resultados = [
-        r for r in vacantes_con_match(perfil)
-        if not r.vacante.finalizada or (activa and activa.vacante_id == r.vacante.id)
-    ]
+    resultados = vacantes_con_match(perfil)
     opiniones = _opiniones_por_vacante({r.vacante.id for r in resultados})
 
     tarjetas = [

@@ -35,7 +35,6 @@
             <td class="small text-nowrap">{{ v.fecha_inicio|date:"d/m/Y" }} – {{ v.fecha_fin|date:"d/m/Y" }}</td>
             <td>
               {% if v.publicada %}<span class="badge text-bg-success">Publicada</span>{% else %}<span class="badge text-bg-secondary">Sin publicar</span>{% endif %}
-              {% if v.finalizada %}<span class="badge text-bg-dark">Finalizada</span>{% endif %}
             </td>
             <td class="text-end text-nowrap">
               <a href="{% url 'vacante_editar' v.id %}" class="btn btn-outline-sm btn-sm">Editar</a>

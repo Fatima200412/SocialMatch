@@ -3,7 +3,6 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Q
-from django.utils import timezone
 
 
 class Carrera(models.Model):
@@ -105,16 +104,7 @@ class Vacante(models.Model):
 
     def clean(self):
         if self.fecha_inicio and self.fecha_fin and self.fecha_fin < self.fecha_inicio:
-            raise ValidationError({"fecha_fin": (
-                "La fecha de fin no puede ser anterior a la de inicio "
-                f"({self.fecha_inicio:%d/%m/%Y}). Si quieres que la vacante ya aparezca como finalizada, "
-                "cambia también la fecha de inicio a una anterior."
-            )})
-
-    @property
-    def finalizada(self):
-        """El periodo ya terminó (el último día todavía cuenta como vigente)."""
-        return self.fecha_fin < timezone.localdate()
+            raise ValidationError({"fecha_fin": "La fecha de fin no puede ser anterior a la de inicio."})
 
     @property
     def cupos_ocupados(self):

@@ -1,6 +1,6 @@
 import os
 import tempfile
-from datetime import date, timedelta
+from datetime import date
 from io import StringIO
 
 from django.core.exceptions import ValidationError
@@ -39,7 +39,7 @@ class Base(TestCase):
     def vacante(self, cupos=1, habilidades=(), publicada=True, minimo=0, titulo="Apoyo"):
         v = Vacante.objects.create(
             dependencia=self.dep, titulo=titulo, descripcion="Actividades", cupos=cupos,
-            fecha_inicio=date.today() + timedelta(days=30), fecha_fin=date.today() + timedelta(days=210),
+            fecha_inicio=date(2027, 1, 10), fecha_fin=date(2027, 7, 10),
             porcentaje_minimo=minimo, publicada=publicada,
         )
         v.habilidades.set(habilidades)
