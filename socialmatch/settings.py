@@ -86,7 +86,7 @@ DATABASES = {
         "ENGINE": "django.db.backends.mysql",
         "NAME": 'socialmatch_db',
         "USER": 'root',
-        'PASSWORD': os.getenv('DB_PASSWORD', 'root'),
+        'PASSWORD': '',
         "HOST": '127.0.0.1',
         "PORT": '3306',
         'OPTIONS': {

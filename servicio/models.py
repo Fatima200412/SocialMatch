@@ -64,6 +64,8 @@ class Estudiante(models.Model):
     )
     habilidades = models.ManyToManyField(Habilidad, blank=True, related_name="estudiantes")
 
+    foto = models.ImageField(upload_to="fotos_perfil/", blank=True, null=True)
+
     def __str__(self):
         return f"{self.usuario.nombre} ({self.usuario.email})"
 

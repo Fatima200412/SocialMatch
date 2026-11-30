@@ -10,12 +10,34 @@
         <h2 class="mb-1">Mi perfil</h2>
         <p class="text-muted mb-4">{{ user.nombre }} · {{ user.email }}</p>
 
-        <form method="post" novalidate>
+        <form method="post" enctype="multipart/form-data" novalidate>
           {% csrf_token %}
 
           {% if form.non_field_errors %}
             <div class="alert alert-danger">{{ form.non_field_errors }}</div>
           {% endif %}
+
+          <div class="mb-4">
+            <label for="{{ form.foto.id_for_label }}" class="form-label fw-semibold">{{ form.foto.label }}</label>
+            <div class="d-flex align-items-center gap-3 mb-2">
+              {% if form.instance.foto %}
+                <img src="{{ form.instance.foto.url }}" alt="Foto de perfil de {{ user.nombre }}"
+                     class="rounded-circle object-fit-cover border" width="72" height="72">
+              {% else %}
+                <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center text-muted"
+                     style="width: 72px; height: 72px;">
+                  <i class="bi bi-person fs-3" aria-hidden="true"></i>
+                </div>
+              {% endif %}
+              <div class="flex-grow-1">
+                {{ form.foto }}
+                <div class="form-text">Formatos recomendados: JPG o PNG.</div>
+              </div>
+            </div>
+            {% for error in form.foto.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
 
           <div class="mb-4">
             <label for="{{ form.carrera.id_for_label }}" class="form-label fw-semibold">{{ form.carrera.label }}</label>

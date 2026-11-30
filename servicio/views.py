@@ -154,7 +154,7 @@ def cancelar_postulacion(request, postulacion_id):
 def perfil(request):
     estudiante = Estudiante.de(request.user)
     if request.method == "POST":
-        form = PerfilForm(request.POST, instance=estudiante)
+        form = PerfilForm(request.POST, request.FILES, instance=estudiante)
         if form.is_valid():
             form.save()
             messages.success(request, "Perfil actualizado. Así quedaron tus coincidencias.")
@@ -162,7 +162,6 @@ def perfil(request):
     else:
         form = PerfilForm(instance=estudiante)
     return render(request, "perfil.html", {"form": form})
-
 
 @SOLO_ESTUDIANTES
 def mi_servicio(request):
@@ -199,6 +198,7 @@ def panel_admin(request):
     pendientes = (
         Postulacion.objects.filter(estado=Postulacion.Estado.PENDIENTE)
         .select_related("estudiante__usuario", "estudiante__carrera", "vacante__dependencia")
+        .prefetch_related("estudiante__habilidades")
         .annotate(
             ocupados=Count(
                 "vacante__postulaciones",

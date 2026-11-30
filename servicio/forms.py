@@ -15,23 +15,28 @@ def _estilizar(form):
 
 
 class PerfilForm(forms.ModelForm):
-    """Carrera (lista desplegable) y habilidades (casillas que se ven como 'pills')."""
+    """Foto, carrera (lista desplegable) y habilidades (casillas que se ven como 'pills')."""
 
     class Meta:
         model = Estudiante
-        fields = ["carrera", "habilidades"]
-        labels = {"carrera": "Tu carrera", "habilidades": "Tus habilidades"}
+        fields = ["foto", "carrera", "habilidades"]
+        labels = {
+            "foto": "Foto de perfil",
+            "carrera": "Tu carrera",
+            "habilidades": "Tus habilidades",
+        }
         widgets = {
+            "foto": forms.ClearableFileInput(attrs={"class": "form-control", "accept": "image/*"}),
             "carrera": forms.Select(attrs={"class": "form-select form-select-lg"}),
             "habilidades": forms.CheckboxSelectMultiple(),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields["foto"].required = False
         self.fields["carrera"].required = True
         self.fields["carrera"].empty_label = "Selecciona tu carrera"
         self.fields["habilidades"].required = False
-
 
 class ComentarioForm(forms.Form):
     """Cómo le fue al estudiante en su servicio."""

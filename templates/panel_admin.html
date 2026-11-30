@@ -34,9 +34,32 @@
         {% for p in pendientes %}
           <tr>
             <td>
-              <div class="fw-semibold">{{ p.estudiante.usuario.nombre }}</div>
-              <div class="small text-muted">{{ p.estudiante.usuario.email }}</div>
-              {% if p.estudiante.carrera %}<div class="small text-muted">{{ p.estudiante.carrera }}</div>{% endif %}
+              <div class="d-flex align-items-start gap-2">
+                {% if p.estudiante.foto %}
+                  <img src="{{ p.estudiante.foto.url }}"
+                       alt="Foto de {{ p.estudiante.usuario.nombre }}"
+                       class="rounded-circle object-fit-cover border flex-shrink-0"
+                       width="44" height="44">
+                {% else %}
+                  <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center text-muted flex-shrink-0"
+                       style="width: 44px; height: 44px;">
+                    <i class="bi bi-person fs-5" aria-hidden="true"></i>
+                  </div>
+                {% endif %}
+
+                <div>
+                  <div class="fw-semibold">{{ p.estudiante.usuario.nombre }}</div>
+                  <div class="small text-muted">{{ p.estudiante.usuario.email }}</div>
+                  {% if p.estudiante.carrera %}<div class="small text-muted">{{ p.estudiante.carrera }}</div>{% endif %}
+                  <div class="mt-1 d-flex flex-wrap gap-1">
+                    {% for hab in p.estudiante.habilidades.all %}
+                      <span class="badge bg-light text-dark border fw-normal">{{ hab.nombre }}</span>
+                    {% empty %}
+                      <span class="small text-muted fst-italic">Sin habilidades registradas</span>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
             </td>
             <td>
               <div>{{ p.vacante.titulo }}</div>
